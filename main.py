@@ -654,9 +654,9 @@ def draw_map(cv, x, y, w, h, pins):
     for poly in CONTINENTS:
         pts = [px(lon, lat) for lon, lat in poly]
         cv.polygon(pts, (168, 200, 148), (90, 120, 80))
-    for (lon, lat, num, label, dx, dy) in pins:
+    for (lon, lat, num, label, dx, dy, col) in pins:
         cx, cy = px(lon, lat)
-        cv.ellipse(cx - 9, cy - 9, cx + 9, cy + 9, RED, (255, 255, 255), 2)
+        cv.ellipse(cx - 9, cy - 9, cx + 9, cy + 9, col, (255, 255, 255), 2)
         cv.text_center(cx, cy - 4, str(num), 1, (255, 255, 255), True)
         if label:
             cv.text(cx + dx, cy + dy, label, 1, INK, True)
@@ -864,18 +864,21 @@ def build_rest(cv):
     cv.text(400, 757, "N AMERICA 8 • EUROPE 16 • E ASIA 6 • S ASIA 4 • "
            "M EAST 3 • AFRICA 3 • SE ASIA 1 • OCEANIA 1 • "
            "C ASIA 1 • GLOBAL 1", 1, GOLD, True)
-    pins = [(-74, 40.7, 1, "New York", 12, -7),
-            (46.7, 24.6, 2, "Riyadh", 12, -7),
-            (4.35, 50.85, 3, "Brussels", -58, -16),
-            (6.14, 46.2, 4, "Geneva", 12, 8),
-            (127, 37.5, 5, "Seoul", 12, -7),
-            (30.5, 50.45, 6, "Kyiv", 12, -16),
-            (15.3, -4.3, 7, "Kinshasa", -62, 8),
-            (72.8, 19.0, 17, "Mumbai", -12, 12),
-            (114.16, 22.3, 19, "Hong Kong", 12, 10),
-            (151.2, -33.86, 20, "Sydney", -52, 8),
-            (85.3, 27.7, 22, "", 0, 0),
-            (36.8, -1.3, 23, "Nairobi", 12, 8)]
+    # Pin fill = region, reusing palette colours (feature-header colours):
+    # N America RED, Middle East TEAL, Europe BLUE, E Asia GREEN,
+    # S Asia GOLD, Africa NAVY, Oceania GREY.
+    pins = [(-74, 40.7, 1, "New York", 12, -7, RED),
+            (46.7, 24.6, 2, "Riyadh", 12, -7, TEAL),
+            (4.35, 50.85, 3, "Brussels", -58, -16, BLUE),
+            (6.14, 46.2, 4, "Geneva", 12, 8, BLUE),
+            (127, 37.5, 5, "Seoul", 12, -7, GREEN),
+            (30.5, 50.45, 6, "Kyiv", 12, -16, BLUE),
+            (15.3, -4.3, 7, "Kinshasa", -62, 8, NAVY),
+            (72.8, 19.0, 17, "Mumbai", -12, 12, GOLD),
+            (114.16, 22.3, 19, "Hong Kong", 12, 10, GREEN),
+            (151.2, -33.86, 20, "Sydney", -52, 8, GREY),
+            (85.3, 27.7, 22, "", 0, 0, GOLD),
+            (36.8, -1.3, 23, "Nairobi", 12, 8, NAVY)]
     draw_map(cv, 8, 778, 1008, 94, pins)
 
     # ---- DATE CHECK: 10 items others list as 26 Nov — all dated earlier ----
