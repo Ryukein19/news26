@@ -1,7 +1,8 @@
 # THE WORLD — Thursday 26 November 2026 in one picture
 
 Entry for make.fun competition `news-image-20261126` ($100 pot).
-A Python 3.13 program (standard library + Pillow) that draws the whole
+A Python 3.13 program (standard library only — its own PNG writer and
+bitmap font, no Pillow, no third-party imports) that draws the whole
 front page — masthead, stat strip, full-day UTC timeline, 7 illustrated
 features, 37 more numbered stories (44 total, 10 regions), a world map
 with pins, a 10-item DATE CHECK, and a sources footer — and writes it
