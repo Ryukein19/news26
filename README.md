@@ -1,5 +1,9 @@
 # THE WORLD — Thursday 26 November 2026 in one picture
 
+[![bounty](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/Ryukein19/news26/rank.svg)](https://make.fun/bounty/news-image-20261126)
+[![reward](https://make.fun/badge/news-image-20261126/Ryukein19/news26/reward.svg)](https://make.fun/bounty/news-image-20261126)
+
 Entry for make.fun competition `news-image-20261126` ($100 pot).
 A Python 3.13 program (standard library only — its own PNG writer and
 bitmap font, no Pillow, no third-party imports) that draws the whole
